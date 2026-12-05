@@ -39,7 +39,7 @@ jobs:
       STATE_MACHINE_ARN: ${{ vars.MUSICPODS_STATE_MACHINE_ARN }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
         with:
           python-version: "3.12"
       - name: Check configuration
@@ -47,7 +47,7 @@ jobs:
           test -n "$ARTIFACTS_BUCKET" || { echo "set the MUSICPODS_ARTIFACTS_BUCKET variable"; exit 1; }
       - name: Build the wheel
         run: uv build --wheel
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
           role-session-name: musicpods-deploy-${{ github.run_id }}
